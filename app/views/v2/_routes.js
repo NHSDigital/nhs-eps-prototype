@@ -1,4 +1,4 @@
-module.exports = (router) => {
+export default (router) => {
 
   router.get('/v2/search', function (req, res) {
     // check for clear

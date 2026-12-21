@@ -278,3 +278,50 @@
   margin-right: 3px;
   width: 20px
 }
+
+// Restore the v8 summary list layout (table rows with cell borders on desktop, row borders on mobile)
+.nhsuk-summary-list {
+  font-size: 16px;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 32px;
+}
+
+@media (min-width: 40.0625em) {
+  .nhsuk-summary-list {
+    display: table;
+    font-size: 19px;
+    font-size: 1.1875rem;
+    line-height: 1.47368;
+    margin-bottom: 40px;
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  .nhsuk-summary-list__row {
+    display: table-row;
+  }
+
+  .nhsuk-summary-list__key,
+  .nhsuk-summary-list__value,
+  .nhsuk-summary-list__actions {
+    border-bottom: 1px solid $color_nhsuk-grey-4;
+    display: table-cell;
+    padding-bottom: 8px;
+    padding-right: 24px;
+    padding-top: 8px;
+  }
+
+  .nhsuk-summary-list__actions {
+    padding-right: 0;
+    text-align: right;
+    width: 20%;
+  }
+}
+
+@media (max-width: 40.0525em) {
+  .nhsuk-summary-list__row {
+    border-bottom: 1px solid $color_nhsuk-grey-4;
+    margin-bottom: 16px;
+  }
+}

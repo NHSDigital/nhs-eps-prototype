@@ -2,6 +2,12 @@
   border-bottom: none;
 }
 
+// Unsorted columns carry aria-sort="none", which the NHS styles would
+// otherwise underline in the sorted-column blue
+.nhsuk-table__header[aria-sort="none"] .nhsuk-link::before {
+  border-color: transparent;
+}
+
 //expander row Jess
 .detailsRow {
   td {

@@ -1,5 +1,5 @@
 // eslint-disable-next-line func-names
-module.exports = function (env) { /* eslint-disable-line no-unused-vars */
+export default function (env) { /* eslint-disable-line no-unused-vars */
   /**
    * Instantiate object used to store the methods registered as a
    * 'filter' (of the same name) within nunjucks. You can override
@@ -110,6 +110,17 @@ module.exports = function (env) { /* eslint-disable-line no-unused-vars */
       return `${input.slice(0, 3)} ${input.slice(3, 6)} ${input.slice(6)}`;
     }
     return input; // Return the original number if it's not 10 digits
+  };
+
+  // Converts a date such as "23-Feb-2025" to "2025-02-23" so it sorts correctly
+  filters.sortableDate = (input) => {
+    const months = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+    const match = /^(\d{1,2})-([a-z]{3})-(\d{4})$/i.exec(String(input ?? '').trim());
+    const month = match ? months.indexOf(match[2].toLowerCase()) : -1;
+    if (month < 0) {
+      return '';
+    }
+    return `${match[3]}-${String(month + 1).padStart(2, '0')}-${match[1].padStart(2, '0')}`;
   };
 
   // Add a custom filter to convert object to array with keys and values

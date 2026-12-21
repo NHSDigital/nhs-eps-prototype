@@ -1,4 +1,6 @@
-module.exports = (router) => {
+let patientPrescriptionsList;
+
+export default (router) => {
 
   router.get('/epsv14/search', function (req, res) {
     let refine = req.query.refine || 'false';

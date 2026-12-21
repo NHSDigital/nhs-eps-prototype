@@ -1,4 +1,4 @@
-module.exports = (router) => {
+export default (router) => {
 
 
 // search via nhs number form

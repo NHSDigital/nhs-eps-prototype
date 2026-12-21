@@ -12,10 +12,10 @@
  * @returns {function} Express 4 middleware requiring the given credentials
  */
 // External dependencies
-const basicAuth = require('basic-auth');
+import basicAuth from 'basic-auth';
 
 // eslint-disable-next-line func-names
-module.exports = function (req, res, next) { /* eslint-disable-line consistent-return */
+export default function (req, res, next) { /* eslint-disable-line consistent-return */
   // Set configuration variables
   const env = (process.env.NODE_ENV || 'development').toLowerCase();
   const username = process.env.PROTOTYPE_USERNAME;

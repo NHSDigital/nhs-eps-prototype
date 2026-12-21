@@ -1,4 +1,4 @@
-<tr role="row" class="patient-search-result">
+<tr role="row" class="nhsuk-table__row patient-search-result">
   <td class="nhsuk-table__cell">
     {{ prescriptions.ID }}
   </td>
@@ -20,7 +20,7 @@
     </strong>
   </td>
 
-  <td class="nhsuk-table__cell">
+  <td class="nhsuk-table__cell" data-sort-value="{{ prescriptions.IssueDate | sortableDate }}">
     {{ prescriptions.IssueDate }}
   </td>
 

@@ -1,4 +1,4 @@
-module.exports = {
+export default {
   "layout": "oneCol",
   "version": "1",
   "versionLimit": "0",

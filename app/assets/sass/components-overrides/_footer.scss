@@ -1,3 +1,23 @@
+// Apply the NHS footer border and background to the full-width container, so they span the page
+// rather than the 960px width container. The inner footer keeps its padding only.
+.nhsuk-footer-container {
+  background-color: $color_nhsuk-grey-5;
+  border-top: 4px solid $color_nhsuk-blue;
+
+  .nhsuk-footer {
+    background-color: transparent;
+    border-top: 0;
+  }
+
+  // Links sit inline on desktop, as in the NHS design system footer
+  @include mq($from: desktop) {
+    .nhsuk-footer__list-item {
+      display: inline-block;
+      margin-right: $nhsuk-gutter;
+    }
+  }
+}
+
 //
 //.nhsuk-footer__list-item-link {
  // color: $color_nhsuk-grey-1;

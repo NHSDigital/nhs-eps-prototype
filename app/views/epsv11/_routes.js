@@ -1,4 +1,6 @@
-module.exports = (router) => {
+let patientPrescriptionsList;
+
+export default (router) => {
 
   router.get('/epsv11/search', function (req, res) {
     // check for clear

@@ -1,5 +1,15 @@
+// Point NHS.UK frontend asset URLs (arrows, icons, fonts) at the path the kit serves them from
+$nhsuk-assets-path: "/nhsuk-frontend/assets/";
+
 // Import NHS.UK frontend library
-@import 'node_modules/nhsuk-frontend/packages/nhsuk';
+@import 'nhsuk-frontend/dist/nhsuk/index';
+
+// Map the mq() mixin used by the custom components onto NHS.UK frontend v10's nhsuk-media-query
+@mixin mq($from: null, $until: null) {
+  @include nhsuk-media-query($from: $from, $until: $until) {
+    @content;
+  }
+}
 
 // Components that are not in the NHS.UK frontend library
 @import 'components/list-border';
@@ -15,6 +25,7 @@
 @import "components-overrides/button";
 @import "components-overrides/summary-list";
 @import "components-overrides/card";
+@import "components-overrides/back-link";
 @import "components-overrides/table";
 
 // bespoke components

@@ -1,7 +1,19 @@
 /* eslint-disable no-console */
 /* eslint-disable import/extensions */
 // External dependencies
-const express = require('express');
+import express from 'express';
+
+import v1Routes from './views/v1/_routes.js';
+import v2Routes from './views/v2/_routes.js';
+import liveRoutes from './views/live/_routes.js';
+import epsmvpRoutes from './views/epsmvp/_routes.js';
+import epsv10Routes from './views/epsv10/_routes.js';
+import epsv11Routes from './views/epsv11/_routes.js';
+import epsv11aRoutes from './views/epsv11a/_routes.js';
+import epsv12Routes from './views/epsv12/_routes.js';
+import epsv13Routes from './views/epsv13/_routes.js';
+import epsv14Routes from './views/epsv14/_routes.js';
+import epsv15Routes from './views/epsv15/_routes.js';
 
 const router = express.Router();
 
@@ -40,16 +52,17 @@ router.use((req, res, next) => {
   next();
 });
 
-// Add your routes here - above the module.exports line
-require('./views/v1/_routes.js')(router);
-require('./views/v2/_routes.js')(router);
-require('./views/live/_routes.js')(router);
-require('./views/epsmvp/_routes.js')(router);
-require('./views/epsv10/_routes.js')(router);
-require('./views/epsv11/_routes.js')(router);
-require('./views/epsv11a/_routes.js')(router);
-require('./views/epsv12/_routes.js')(router);
-require('./views/epsv13/_routes.js')(router);
-require('./views/epsv14/_routes.js')(router);
-require('./views/epsv15/_routes.js')(router);
-module.exports = router;
+// Add your routes here - above the export line
+v1Routes(router);
+v2Routes(router);
+liveRoutes(router);
+epsmvpRoutes(router);
+epsv10Routes(router);
+epsv11Routes(router);
+epsv11aRoutes(router);
+epsv12Routes(router);
+epsv13Routes(router);
+epsv14Routes(router);
+epsv15Routes(router);
+
+export default router;

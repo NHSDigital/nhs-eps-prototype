@@ -1,0 +1,12 @@
+// Tighter space above the back link and a clear gap before the page h1.
+.nhsuk-back-link {
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+// The page wrapper only gets top padding from the large-desktop breakpoint (990px) up, so add the space below it.
+@media (max-width: 61.8125em) {
+  .nhsuk-back-link {
+    margin-top: 32px;
+  }
+}

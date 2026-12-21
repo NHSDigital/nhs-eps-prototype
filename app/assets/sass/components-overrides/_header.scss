@@ -51,6 +51,31 @@
   right: 0;
 }
 
+// v10 adds horizontal padding to each nav item, which pushes the nav wider than the v8 layout and wraps the logo and service name
+.masthead .nhsuk-header__navigation-item {
+  padding: 0;
+}
+
+// Keep the Menu button on the right of the logo row between tablet and desktop widths
+@media (min-width: 40.0625em) and (max-width: 989px) {
+  .masthead-container {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .masthead .nhsuk-header__menu {
+    flex-shrink: 0;
+    width: auto;
+  }
+
+  .masthead .nhsuk-header__menu-toggle {
+    position: absolute;
+    right: 0;
+    top: 8px;
+  }
+}
+
 
 .in-page-nav {
   margin-bottom: 8px;
