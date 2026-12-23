@@ -48,7 +48,35 @@
 }
 
 .masthead .nhsuk-header__menu-toggle {
+  padding-right: 40px;
   right: 0;
+}
+
+.masthead .nhsuk-header__menu-toggle::after {
+  right: 16px;
+}
+
+.masthead .nhsuk-header__link--service {
+  margin-bottom: 0;
+  max-width: 100%;
+}
+
+.masthead .nhsuk-header__link--service .nhsuk-header__link {
+  align-items: center;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  height: auto;
+  width: auto;
+}
+
+.masthead .nhsuk-header__link--service .nhsuk-logo {
+  flex-shrink: 0;
+}
+
+.masthead .nhsuk-header__link--service .nhsuk-header__service-name {
+  max-width: 100%;
+  padding-left: 0;
 }
 
 // v10 adds horizontal padding to each nav item, which pushes the nav wider than the v8 layout and wraps the logo and service name
@@ -56,23 +84,44 @@
   padding: 0;
 }
 
-// Keep the Menu button on the right of the logo row between tablet and desktop widths
-@media (min-width: 40.0625em) and (max-width: 989px) {
-  .masthead-container {
+@media (max-width: 61.865em) {
+  .masthead .masthead-container {
     align-items: center;
     display: flex;
     justify-content: space-between;
   }
 
+  .masthead .masthead-container::after {
+    content: none;
+  }
+
+  .masthead .masthead-service {
+    min-width: 0;
+  }
+
   .masthead .nhsuk-header__menu {
     flex-shrink: 0;
+    padding: 0;
     width: auto;
   }
 
   .masthead .nhsuk-header__menu-toggle {
-    position: absolute;
-    right: 0;
-    top: 8px;
+    position: relative;
+    right: auto;
+    top: auto;
+  }
+
+  .masthead .masthead-nav.js-show .nhsuk-header__navigation-list {
+    display: block;
+    width: 100%;
+  }
+
+  .masthead .masthead-nav.js-show .nhsuk-header__navigation-title {
+    color: #212b32;
+  }
+
+  .masthead .masthead-nav.js-show .nhsuk-header__navigation-link {
+    padding-right: 48px;
   }
 }
 

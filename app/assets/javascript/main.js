@@ -1,3 +1,7 @@
+import MenuToggle from './menuToggle.js';
+
+MenuToggle();
+
 jQuery(document).ready(function ($) {
 
   // Cache frequently used jQuery objects

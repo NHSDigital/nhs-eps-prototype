@@ -155,35 +155,41 @@ a:visited {
 }
 
 @media (min-width: 40.0625em) {
+  $timeline-indent: 4rem;
+  $timeline-line-offset: 0.75rem;
+  $timeline-line-width: 2px;
+  $timeline-marker-width: 20px;
+  $timeline-marker-centre-offset: ($timeline-line-width - $timeline-marker-width) * 0.5;
+
   .bulleted-summary-list {
-    padding-left: 4em;
+    padding-left: $timeline-indent;
   }
   .bulleted-summary-list:before {
     height: 100%;
-    width: 2px;
+    width: $timeline-line-width;
     content: "";
     background-color: #005eb8;
     position: absolute;
-    left: 0.75em;
+    left: $timeline-line-offset;
     bottom: 0;
   }
   .bulleted-summary-list h3:before {
     height: 20px;
-    width: 20px;
+    width: $timeline-marker-width;
     content: "";
     background-color: #005eb8;
     border-radius: 50%;
     position: absolute;
-    left: -2.55em;
+    left: calc(#{$timeline-line-offset} - #{$timeline-indent} + #{$timeline-marker-centre-offset});
     bottom: 0.5rem;
   }
   .bulleted-summary-list:after {
     height: 5px;
-    width: 20px;
+    width: $timeline-marker-width;
     content: "";
     background-color: #005eb8;
     position: absolute;
-    left: 0.2em;
+    left: calc(#{$timeline-line-offset} + #{$timeline-marker-centre-offset});
     bottom: 0;
   }
 }

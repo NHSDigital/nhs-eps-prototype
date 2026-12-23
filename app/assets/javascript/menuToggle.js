@@ -30,29 +30,36 @@ export const toggleConditionalInput = (input, className) => {
  * Handle menu show and hide for mobile
  */
 export default () => {
-  // HTMLElements
-  const toggleButton = document.querySelector('#toggle-menu');
-  const closeButton = document.querySelector('#close-menu');
+  const toggleButton = document.querySelector('.masthead .nhsuk-header__menu-toggle') || document.querySelector('#toggle-menu');
+  const closeButton = document.querySelector('.masthead .nhsuk-header__navigation-close') || document.querySelector('#close-menu');
   const nav = document.querySelector('#header-navigation');
 
-  /**
-   * Toggle classes and attributes
-   * @param {Object} event click event object
-   */
-  const toggleMenu = (event) => {
-    event.preventDefault();
-    // Toggle aria-expanded for accessibility
-    toggleAttribute(toggleButton, 'aria-expanded');
-    // Toggle classes to apply CSS
-    toggleButton.classList.toggle('is-active');
-    nav.classList.toggle('js-show');
-  };
-
-  // Check all necessary HTMLElements exist
   if (toggleButton && closeButton && nav) {
-    // Attach toggleMenu as click to any elements which need it
-    [toggleButton, closeButton].forEach((elem) => {
-      elem.addEventListener('click', toggleMenu);
+    const desktop = window.matchMedia('(min-width: 61.875em)');
+    const setOpen = (open) => {
+      toggleButton.setAttribute('aria-expanded', String(open));
+      toggleButton.classList.toggle('is-active', open);
+      nav.classList.toggle('js-show', open);
+    };
+
+    toggleButton.addEventListener('click', () => {
+      setOpen(toggleButton.getAttribute('aria-expanded') !== 'true');
+    });
+
+    closeButton.addEventListener('click', () => {
+      setOpen(false);
+      toggleButton.focus();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggleButton.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggleButton.focus();
+      }
+    });
+
+    desktop.addEventListener('change', (event) => {
+      if (event.matches) setOpen(false);
     });
   }
 };
